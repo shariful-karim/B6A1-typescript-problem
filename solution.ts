@@ -1,0 +1,213 @@
+
+
+
+function formatValue(value: string | number | boolean): string | number | boolean {
+    if (typeof value === "string") {
+        return value.toUpperCase();
+    }
+
+    if (typeof value === "number") {
+        return value * 10;
+    }
+
+    if (typeof value === "boolean") {
+        return !value;
+    }
+
+    
+    return value;
+}
+
+
+
+
+
+
+
+function getLength(value: string | number[]): number {
+    if (typeof value === "string") {
+        return value.length;
+    }
+
+    if (Array.isArray(value)) {
+        return value.length;
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+class Person {
+    name: string;
+    age: number;
+
+    constructor(name: string, age: number) {
+        this.name = name;
+        this.age = age;
+    }
+
+    getDetails(): string {
+        return `'Name: ${this.name}, Age: ${this.age}'`;
+    }
+}
+
+
+
+
+
+
+
+
+type Item = {
+  title: string;
+  rating: number;
+};
+
+function filterByRating(items: Item[]): Item[] {
+  return items
+    .filter(item => item.rating >= 4 && item.rating <= 5)
+    .map(item => ({
+      title: item.title,
+      rating: Number(item.rating.toFixed(1)) 
+    }));
+}
+
+
+
+
+
+
+
+
+
+
+type User = {
+    id: number;
+    name: string;
+    email: string;
+    isActive: boolean;
+};
+
+function filterActiveUsers(users: User[]): User[] {
+    return users.filter(user => user.isActive === true);
+}
+
+
+
+
+
+
+
+
+
+
+interface Book {
+    title: string;
+    author: string;
+    publishedYear: number;
+    isAvailable: boolean;
+}
+
+function printBookDetails(book: Book): void {
+    const availability = book.isAvailable ? "Yes" : "No";
+    console.log(
+        `Title: ${book.title}, Author: ${book.author}, Published: ${book.publishedYear}, Available: ${availability}`
+    );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+function getUniqueValues(array1: (string | number)[],array2: (string | number)[]): (string | number)[] {
+
+  const result: (string | number)[] = [];
+
+
+  for (let i = 0; i < array1.length; i++) {
+    let exists = false;
+    for (let j = 0; j < result.length; j++) {
+      if (result[j] === array1[i]) {
+        exists = true;
+        break;
+      }
+    }
+    if (!exists) {
+      result[result.length] = array1[i];
+    }
+  }
+
+  for (let i = 0; i < array2.length; i++) {
+    let exists = false;
+    for (let j = 0; j < result.length; j++) {
+      if (result[j] === array2[i]) {
+        exists = true;
+        break;
+      }
+    }
+    if (!exists) {
+      result[result.length] = array2[i];
+    }
+  }
+
+  return result;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+type Product = {
+    name: string;
+    price: number;
+    quantity: number;
+    discount?: number; 
+};
+
+function calculateTotalPrice(products: Product[]): number {
+    if (products.length === 0) return 0;
+
+    return products.map(product => {
+
+            const basePrice = product.price * product.quantity;
+                
+            if (product.discount !== undefined) {
+
+                const discountAmount = (basePrice * product.discount) / 100;
+
+                return basePrice - discountAmount;
+            }
+
+            return basePrice;
+
+        }).reduce((total, value) => total + value, 0);
+}
+
+
+
+
+
